@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nicolas Finet | Growth Stack</title>
+  <meta name="description" content="What Nicolas Finet is building: Max, SortList Radar, Overloop, and SortList Marketplace." />
+  <meta property="og:title" content="Nicolas Finet | Growth Stack" />
+  <meta property="og:description" content="I build B2B growth systems: Max drafts the next sales move, Radar gives agencies exclusive buyer intent, Overloop runs outreach, and SortList helps companies find great agencies." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#fbfaf7" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #fbfaf7;
+      --paper-2: #f2efe8;
+      --ink: #080807;
+      --muted: #5f5d58;
+      --soft: #918d84;
+      --line: rgba(8,8,7,0.085);
+      --line-strong: rgba(8,8,7,0.16);
+      --blue: #007fa9;
+      --cyan: #0f98bc;
+      --sage: #789f98;
+      --green: #0fa87b;
+      --shadow: 0 24px 65px rgba(8,8,7,0.12);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(90deg, transparent calc(50% - 1px), rgba(8,8,7,0.022) calc(50% - 1px), rgba(8,8,7,0.022) calc(50% + 1px), transparent calc(50% + 1px)),
+        linear-gradient(180deg, transparent 0 92px, rgba(8,8,7,0.07) 92px 93px, transparent 93px),
+        radial-gradient(circle at 50% 4%, rgba(0,143,190,0.08), transparent 34%),
+        var(--paper);
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 26px 14px 34px;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      width: min(92vw, 900px);
+      height: min(92vw, 900px);
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 1px solid rgba(8,8,7,0.042);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.34;
+      background-image:
+        linear-gradient(rgba(8,8,7,0.032) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(8,8,7,0.032) 1px, transparent 1px);
+      background-size: 104px 104px;
+      mask-image: linear-gradient(to bottom, black, transparent 70%);
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 700px);
+    }
+
+    .nav {
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--line);
+      background: rgba(251,250,247,0.78);
+      backdrop-filter: blur(18px);
+      border-radius: 999px;
+      padding: 6px 7px 6px 12px;
+      box-shadow: 0 12px 35px rgba(8,8,7,0.06);
+      margin-bottom: 54px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .mark {
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(8,8,7,0.12);
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--paper);
+      box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset, 0 8px 20px rgba(8,8,7,0.08);
+      flex: 0 0 auto;
+    }
+
+    .mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-name {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 25px;
+      letter-spacing: -0.035em;
+      white-space: nowrap;
+    }
+
+    .handle {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 13px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      color: var(--muted);
+      margin-left: 6px;
+      vertical-align: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: var(--ink);
+      background: rgba(255,255,255,0.64);
+      border: 1px solid var(--line);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 1px 0 rgba(255,255,255,0.7) inset;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 0 8px;
+    }
+
+    .eyebrow {
+      width: fit-content;
+      margin: 0 auto 20px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.62);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 9px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 6px rgba(15,168,123,0.10), 0 0 22px rgba(15,168,123,0.42);
+      flex: 0 0 auto;
+    }
+
+    h1 {
+      margin: 0 auto;
+      max-width: 670px;
+      font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+      font-size: clamp(56px, 10vw, 92px);
+      line-height: 0.9;
+      font-weight: 400;
+      letter-spacing: -0.062em;
+    }
+
+    .italic { font-style: italic; letter-spacing: -0.052em; }
+
+    .subtitle {
+      max-width: 585px;
+      margin: 28px auto 32px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.52;
+      letter-spacing: -0.02em;
+    }
+
+    .prompt {
+      width: min(100%, 520px);
+      margin: 0 auto 28px;
+      min-height: 72px;
+      border-radius: 999px;
+      padding: 8px 9px 8px 11px;
+      display: grid;
+      grid-template-columns: 50px 1fr 50px;
+      align-items: center;
+      gap: 13px;
+      color: white;
+      text-decoration: none;
+      background:
+        linear-gradient(115deg, rgba(255,255,255,0.24), transparent 27%),
+        linear-gradient(90deg, var(--blue) 0%, var(--cyan) 42%, var(--sage) 100%);
+      box-shadow: 0 24px 58px rgba(0,127,169,0.24), 0 12px 35px rgba(8,8,7,0.15);
+      position: relative;
+      overflow: hidden;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .prompt::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.14;
+      background-image: radial-gradient(rgba(255,255,255,0.75) 0.8px, transparent 0.8px);
+      background-size: 9px 9px;
+    }
+
+    .prompt:hover {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 32px 76px rgba(0,127,169,0.29), 0 16px 42px rgba(8,8,7,0.18);
+    }
+
+    .prompt-logo, .send, .prompt-copy { position: relative; z-index: 1; }
+
+    .prompt-logo {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.45);
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,0.18);
+      padding: 10px;
+    }
+
+    .prompt-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+    }
+
+    .prompt-copy {
+      text-align: left;
+      min-width: 0;
+    }
+
+    .prompt-label {
+      display: block;
+      font-size: 13px;
+      opacity: 0.78;
+      margin-bottom: 3px;
+      font-weight: 650;
+    }
+
+    .prompt-main {
+      display: block;
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.026em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .send {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: white;
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      box-shadow: 0 8px 22px rgba(8,8,7,0.14);
+    }
+
+    .links {
+      display: grid;
+      gap: 15px;
+      margin-top: 26px;
+    }
+
+    .link {
+      min-height: 126px;
+      padding: 20px 20px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(255,255,255,0.68);
+      backdrop-filter: blur(18px);
+      color: var(--ink);
+      text-decoration: none;
+      display: grid;
+      grid-template-columns: 64px 1fr auto;
+      align-items: center;
+      gap: 18px;
+      box-shadow: 0 1px 0 rgba(255,255,255,0.7) inset;
+      transition: transform 170ms ease, border-color 170ms ease, background 170ms ease, box-shadow 170ms ease;
+    }
+
+    .link:hover {
+      transform: translateY(-2px);
+      background: rgba(255,255,255,0.9);
+      border-color: var(--line-strong);
+      box-shadow: var(--shadow), 0 1px 0 rgba(255,255,255,0.8) inset;
+    }
+
+    .logo-box {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: var(--paper-2);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 12px;
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo-overloop { padding: 8px; background: #ffffff; }
+    .logo-max img { transform: scale(1.25); }
+
+    .copy { min-width: 0; text-align: left; }
+
+    .title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+    }
+
+    .tag {
+      border: 1px solid rgba(0,143,190,0.20);
+      background: rgba(0,143,190,0.075);
+      color: #08789a;
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .desc {
+      color: var(--muted);
+      font-size: 15.5px;
+      line-height: 1.5;
+      letter-spacing: -0.012em;
+    }
+
+    .mom {
+      margin-top: 10px;
+      color: #746f66;
+      font-size: 13.8px;
+      line-height: 1.42;
+      letter-spacing: -0.01em;
+    }
+
+    .mom strong { color: var(--ink); font-weight: 750; }
+
+    .arrow {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      background: rgba(251,250,247,0.78);
+      font-size: 18px;
+    }
+
+    .proof {
+      margin: 26px auto 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.42);
+      backdrop-filter: blur(16px);
+    }
+
+    .proof div {
+      padding: 15px 12px;
+      text-align: center;
+      border-right: 1px solid var(--line);
+    }
+
+    .proof div:last-child { border-right: 0; }
+
+    .proof strong {
+      display: block;
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 29px;
+      font-weight: 400;
+      letter-spacing: -0.045em;
+      line-height: 1;
+    }
+
+    .proof span {
+      display: block;
+      margin-top: 5px;
+      color: var(--soft);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .footer {
+      margin-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      color: var(--soft);
+      font-size: 12px;
+      line-height: 1.4;
+      padding: 0 4px;
+    }
+
+    .footer a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 800;
+    }
+
+    @media (max-width: 560px) {
+      body { padding: 14px 10px 28px; place-items: start center; }
+      .nav { margin-bottom: 40px; }
+      .brand-name { font-size: 23px; }
+      .nav a { padding: 9px 12px; }
+      h1 { font-size: clamp(54px, 16vw, 78px); line-height: 0.92; }
+      .subtitle { font-size: 16px; margin-top: 22px; margin-bottom: 26px; }
+      .eyebrow { max-width: 100%; font-size: 12px; text-align: left; }
+      .prompt {
+        grid-template-columns: 44px 1fr 44px;
+        min-height: 66px;
+        gap: 10px;
+      }
+      .prompt-logo, .send { width: 44px; height: 44px; }
+      .prompt-main { font-size: 14.5px; }
+      .prompt-label { font-size: 12px; }
+      .link {
+        grid-template-columns: 56px 1fr;
+        min-height: 148px;
+        padding: 18px 16px;
+      }
+      .logo-box { width: 56px; height: 56px; border-radius: 16px; }
+      .title { font-size: 18px; }
+      .desc { font-size: 14.5px; }
+      .arrow { display: none; }
+      .proof { grid-template-columns: 1fr; }
+      .proof div { border-right: 0; border-bottom: 1px solid var(--line); }
+      .proof div:last-child { border-bottom: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <nav class="nav" aria-label="Nicolas Finet identity">
+      <div class="brand">
+        <div class="mark" aria-hidden="true"><img src="assets/nicolas.jpg" alt=""></div>
+        <div class="brand-name">Nicolas Finet <span class="handle">@nifinet</span></div>
+      </div>
+      <div class="nav-links">
+        <a href="https://www.linkedin.com/in/nifinet/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://x.com/nifinet" target="_blank" rel="noopener noreferrer">Follow on X</a>
+      </div>
+    </nav>
+
+    <section class="hero" aria-label="Nicolas Finet main links">
+      <div class="eyebrow"><span class="pulse"></span> Building B2B growth systems in public</div>
+
+      <h1>Here’s what I’m <span class="italic">building</span>.</h1>
+      <p class="subtitle">I build tools for B2B teams that need better sales moments: Max drafts the next move, SortList Radar gives agencies exclusive buyer intent, Overloop runs LinkedIn + email, and SortList Marketplace helps companies find a great agency.</p>
+
+      <a class="prompt" href="https://yourmax.ai/en" data-link="max-featured" target="_blank" rel="noopener noreferrer" aria-label="Open Max">
+        <span class="prompt-logo"><img src="https://yourmax.ai/logo-max.svg" alt="Max logo"></span>
+        <span class="prompt-copy">
+          <span class="prompt-label">The newest thing I’m building</span>
+          <span class="prompt-main">Meet max, the AI agent behind your next deal</span>
+        </span>
+        <span class="send">↗</span>
+      </a>
+
+      <div class="links">
+        <a class="link" href="https://yourmax.ai/en" data-link="max" target="_blank" rel="noopener noreferrer">
+          <div class="logo-box logo-max"><img src="https://yourmax.ai/logo-max.svg" alt="Max logo"></div>
+          <div class="copy">
+            <div class="title">Max <span class="tag">next deal agent</span></div>
+            <div class="desc">Max finds the company that moved, explains why now matters, and drafts the LinkedIn or email message.</div>
+            <div class="mom"><strong>Why I’m building it:</strong> good sales moments go cold when teams spot them too late or reach out with no reason.</div>
+          </div>
+          <div class="arrow">↗</div>
+        </a>
+
+        <a class="link" href="https://www.sortlist.com/radar" data-link="sortlist-radar" target="_blank" rel="noopener noreferrer">
+          <div class="logo-box"><img src="https://www.sortlist.com/favicon.ico" alt="SortList logo"></div>
+          <div class="copy">
+            <div class="title">SortList Radar <span class="tag">agency intent data</span></div>
+            <div class="desc">A dedicated product for agencies: exclusive data on which companies and contacts are looking for their services right now.</div>
+            <div class="mom"><strong>Why I’m building it:</strong> agencies should prospect with real buying intent, not guesswork, stale lists, or generic outreach.</div>
+          </div>
+          <div class="arrow">↗</div>
+        </a>
+
+        <a class="link" href="https://overloop.com" data-link="overloop" target="_blank" rel="noopener noreferrer">
+          <div class="logo-box logo-overloop"><img src="https://cdn.prod.website-files.com/6836b1fcfa0b25a3fed39db6/68514c1d28478d32c375f3ed_favicon.png" alt="Overloop logo"></div>
+          <div class="copy">
+            <div class="title">Overloop <span class="tag">outbound engine</span></div>
+            <div class="desc">Find B2B leads, run LinkedIn + email sequences, and track replies from one outbound platform.</div>
+            <div class="mom"><strong>Why I built it:</strong> teams need qualified opportunities without adding headcount or spamming like it’s 2019.</div>
+          </div>
+          <div class="arrow">↗</div>
+        </a>
+
+        <a class="link" href="https://www.sortlist.com" data-link="sortlist-marketplace" target="_blank" rel="noopener noreferrer">
+          <div class="logo-box"><img src="https://www.sortlist.com/favicon.ico" alt="SortList logo"></div>
+          <div class="copy">
+            <div class="title">SortList Marketplace <span class="tag">agency marketplace</span></div>
+            <div class="desc">The best way for companies to find a great agency for marketing, web, design, branding, paid media, and more.</div>
+            <div class="mom"><strong>Why I built it:</strong> choosing an agency should feel like finding the right partner, not browsing random directories and hoping for the best.</div>
+          </div>
+          <div class="arrow">↗</div>
+        </a>
+      </div>
+
+      <div class="proof" aria-label="Growth stack breakdown">
+        <div><strong>next deal</strong><span>what to say</span></div>
+        <div><strong>agency intent</strong><span>who is looking</span></div>
+        <div><strong>outbound</strong><span>how to reach them</span></div>
+        <div><strong>marketplace</strong><span>find a great agency</span></div>
+      </div>
+
+      <div class="footer">
+        <span>Builder notes, products, and growth systems.</span>
+        <a href="https://x.com/nifinet" target="_blank" rel="noopener noreferrer">@nifinet</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll('[data-link]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const payload = {
+          link: el.dataset.link,
+          ts: new Date().toISOString(),
+          path: window.location.pathname
+        };
+        console.log('link_click', payload);
+        // Optional: replace with Plausible, PostHog, GA4 or your own endpoint.
+        // navigator.sendBeacon('/api/click', JSON.stringify(payload));
+      });
+    });
+  </script>
+</body>
+</html>
