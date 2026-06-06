@@ -9,6 +9,13 @@
   <meta property="og:description" content="I build B2B growth systems: Max drafts the next sales move, Radar gives agencies exclusive buyer intent, Overloop runs outreach, and SortList helps companies find great agencies." />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#fbfaf7" />
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "x2o4zzopcb");
+  </script>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -493,8 +500,8 @@
         <div class="brand-name">Nicolas Finet <span class="handle">@nifinet</span></div>
       </div>
       <div class="nav-links">
-        <a href="https://www.linkedin.com/in/nifinet/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="https://x.com/nifinet" target="_blank" rel="noopener noreferrer">Follow on X</a>
+        <a href="https://www.linkedin.com/in/nifinet/" data-link="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://x.com/nifinet" data-link="x-nav" target="_blank" rel="noopener noreferrer">Follow on X</a>
       </div>
     </nav>
 
@@ -564,7 +571,7 @@
 
       <div class="footer">
         <span>Builder notes, products, and growth systems.</span>
-        <a href="https://x.com/nifinet" target="_blank" rel="noopener noreferrer">@nifinet</a>
+        <a href="https://x.com/nifinet" data-link="x-footer" target="_blank" rel="noopener noreferrer">@nifinet</a>
       </div>
     </section>
   </main>
@@ -572,14 +579,19 @@
   <script>
     document.querySelectorAll('[data-link]').forEach((el) => {
       el.addEventListener('click', () => {
-        const payload = {
-          link: el.dataset.link,
+        const link = el.dataset.link;
+        const eventName = `click_${link.replace(/[^a-z0-9]+/gi, '_').toLowerCase()}`;
+
+        if (typeof window.clarity === 'function') {
+          window.clarity('event', eventName);
+        }
+
+        console.log('link_click', {
+          event: eventName,
+          link,
           ts: new Date().toISOString(),
           path: window.location.pathname
-        };
-        console.log('link_click', payload);
-        // Optional: replace with Plausible, PostHog, GA4 or your own endpoint.
-        // navigator.sendBeacon('/api/click', JSON.stringify(payload));
+        });
       });
     });
   </script>
